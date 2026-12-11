@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verkopen blijft mensenwerk · Privacy</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<style>
+  :root{--bg:#F7F4EE;--paneel:#FFFFFF;--lijn:#E7E1D6;--tekst:#1F2A33;--grijs:#6B7884;--turq:#B4501A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tekst);font:17px/1.65 Inter,system-ui,sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);border-bottom:1px solid var(--lijn);background:#fff}
+  .merk{font-family:'JetBrains Mono',monospace;color:var(--turq);letter-spacing:.3em;font-size:15px;text-decoration:none}
+  .talen{display:flex;gap:4px}
+  .talen button{background:transparent;border:1px solid var(--lijn);color:var(--grijs);font:12px monospace;padding:6px 8px;border-radius:6px;cursor:pointer}
+  .talen button.aan{border-color:var(--turq);color:var(--turq)}
+  main{max-width:760px;margin:0 auto;padding:32px clamp(16px,4vw,40px) 60px}
+  h1{font-size:30px;margin:0 0 6px} h2{font-size:19px;margin:28px 0 6px}
+  p,li{color:#3A4650} .klein{color:var(--grijs);font-size:14px}
+  a{color:var(--turq)}
+  button.keuze{margin-top:10px;font:500 15px Inter,system-ui,sans-serif;border:1px solid var(--turq);color:var(--turq);background:#fff;border-radius:10px;padding:10px 16px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a class="merk" href="/" style="color:#1E3B2F;letter-spacing:.05em;font-family:Georgia,serif;font-weight:700">Verkopen blijft mensenwerk</a><div class="talen" id="talen"></div></header>
+<main id="inhoud"></main>
+<script>
+const T={
+nl:{h:"Privacyverklaring",d:"Laatst bijgewerkt: 11 december 2026",s:[
+["Wie ben ik","Deze site hoort bij de cursus Verkopen blijft mensenwerk van Marcel Zweers. Vragen over privacy? Mail naar <a href='mailto:info@nocturoapps.com'>info@nocturoapps.com</a>."],
+["Bezoekers tellen (Google Analytics)","Als je op <b>Accepteren</b> tikt, gebruik ik Google Analytics om te zien hoeveel mensen de site bezoeken, waar ze vandaan komen en welke knoppen ze gebruiken. Zo maak ik de site beter. Google Analytics plaatst daarvoor cookies. Zonder jouw toestemming laad ik Google Analytics niet. Ik gebruik deze gegevens niet voor reclame en verkoop ze aan niemand. Google kan gegevens ook buiten de EU verwerken, onder de afspraken van het EU-VS-privacykader."],
+["De cursus","Les 0 en de cursus krijg je via Payhip. Wat je daar invult, zoals je e-mailadres en betaalgegevens, verwerkt Payhip. Ik zie geen kaartgegevens."],
+["Hoe lang","Analytics-gegevens worden na 2 maanden automatisch gewist."],
+["Jouw rechten","Je mag altijd vragen welke gegevens ik van je heb, ze laten verbeteren of laten verwijderen. Mail me daarvoor. Ben je het niet met me eens, dan kun je een klacht indienen bij de privacytoezichthouder in je land."]],
+k:"Cookie-keuze opnieuw maken",b:"← Terug naar de cursus"},
+en:{h:"Privacy statement",d:"Last updated: 11 December 2026",s:[
+["Who I am","This site belongs to the course Verkopen blijft mensenwerk by Marcel Zweers. Questions about privacy? Email <a href='mailto:info@nocturoapps.com'>info@nocturoapps.com</a>."],
+["Counting visitors (Google Analytics)","If you tap <b>Accept</b>, I use Google Analytics to see how many people visit, where they come from and which buttons they use. This helps me improve the site. Google Analytics uses cookies for this. Without your consent I do not load Google Analytics. I do not use this data for advertising and never sell it. Google may process data outside the EU under the EU-US Data Privacy Framework."],
+["The course","Lesson 0 and the course are delivered through Payhip. What you enter there, such as your email address and payment details, is processed by Payhip. I never see card details."],
+["How long","Analytics data is deleted automatically after 2 months."],
+["Your rights","You can always ask which data I hold about you, have it corrected or have it deleted. Just email me. If you disagree with me, you can complain to the data protection authority in your country."]],
+k:"Change cookie choice",b:"← Back to the course"},
+de:{h:"Datenschutzerklärung",d:"Zuletzt aktualisiert: 11. Dezember 2026",s:[
+["Wer ich bin","Diese Website gehört zum Kurs Verkopen blijft mensenwerk von Marcel Zweers. Fragen zum Datenschutz? Schreiben Sie an <a href='mailto:info@nocturoapps.com'>info@nocturoapps.com</a>."],
+["Besucher zählen (Google Analytics)","Wenn Sie auf <b>Akzeptieren</b> tippen, nutze ich Google Analytics, um zu sehen, wie viele Menschen die Website besuchen, woher sie kommen und welche Schaltflächen sie nutzen. So verbessere ich die Website. Google Analytics setzt dafür Cookies. Ohne Ihre Zustimmung lade ich Google Analytics nicht. Ich nutze diese Daten nicht für Werbung und verkaufe sie nicht. Google kann Daten auch außerhalb der EU verarbeiten, im Rahmen des EU-US Data Privacy Framework."],
+["Der Kurs","Lektion 0 und der Kurs laufen über Payhip. Was Sie dort eingeben, etwa E-Mail-Adresse und Zahlungsdaten, verarbeitet Payhip. Kartendaten sehe ich nicht."],
+["Wie lange","Analytics-Daten werden nach 2 Monaten automatisch gelöscht."],
+["Ihre Rechte","Sie können jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen. Schreiben Sie mir einfach. Sie können sich außerdem bei der Datenschutzbehörde Ihres Landes beschweren."]],
+k:"Cookie-Auswahl ändern",b:"← Zurück zum Kurs"},
+fr:{h:"Politique de confidentialité",d:"Dernière mise à jour : 11 décembre 2026",s:[
+["Qui suis-je","Ce site appartient au cours Verkopen blijft mensenwerk de Marcel Zweers. Une question ? Écrivez à <a href='mailto:info@nocturoapps.com'>info@nocturoapps.com</a>."],
+["Compter les visiteurs (Google Analytics)","Si vous touchez <b>Accepter</b>, j'utilise Google Analytics pour savoir combien de personnes visitent le site, d'où elles viennent et quels boutons elles utilisent. Cela m'aide à améliorer le site. Google Analytics utilise des cookies. Sans votre accord, je ne charge pas Google Analytics. Je n'utilise pas ces données pour la publicité et ne les vends jamais. Google peut traiter des données hors de l'UE dans le cadre du Data Privacy Framework UE-États-Unis."],
+["Le cours","La leçon 0 et le cours sont fournis via Payhip. Ce que vous y saisissez, comme votre e-mail et vos données de paiement, est traité par Payhip. Je ne vois jamais vos données de carte."],
+["Durée","Les données Analytics sont supprimées automatiquement après 2 mois."],
+["Vos droits","Vous pouvez toujours demander l'accès, la correction ou la suppression de vos données. Écrivez-moi. Vous pouvez aussi déposer une plainte auprès de l'autorité de protection des données de votre pays."]],
+k:"Modifier le choix des cookies",b:"← Retour au cours"},
+es:{h:"Política de privacidad",d:"Última actualización: 11 de diciembre de 2026",s:[
+["Quién soy","Esta web pertenece al curso Verkopen blijft mensenwerk de Marcel Zweers. ¿Preguntas sobre privacidad? Escribe a <a href='mailto:info@nocturoapps.com'>info@nocturoapps.com</a>."],
+["Contar visitas (Google Analytics)","Si pulsas <b>Aceptar</b>, uso Google Analytics para ver cuántas personas visitan la web, de dónde vienen y qué botones usan. Así mejoro la web. Google Analytics usa cookies para ello. Sin tu consentimiento no cargo Google Analytics. No uso estos datos para publicidad ni los vendo. Google puede tratar datos fuera de la UE conforme al Marco de Privacidad de Datos UE-EE. UU."],
+["El curso","La lección 0 y el curso se entregan a través de Payhip. Lo que introduces allí, como tu correo y tus datos de pago, lo trata Payhip. Nunca veo los datos de la tarjeta."],
+["Cuánto tiempo","Los datos de Analytics se borran automáticamente a los 2 meses."],
+["Tus derechos","Siempre puedes pedir acceso, corrección o eliminación de tus datos. Escríbeme. También puedes reclamar ante la autoridad de protección de datos de tu país."]],
+k:"Cambiar la elección de cookies",b:"← Volver al curso"}
+};
+const V=['nl','en','de','fr','es'];
+function zet(l){
+  l=T[l]?l:'en'; document.documentElement.lang=l; const t=T[l];
+  let h='<h1>'+t.h+'</h1><p class="klein">'+t.d+'</p>';
+  t.s.forEach(s=>{h+='<h2>'+s[0]+'</h2><p>'+s[1]+'</p>';});
+  h+='<button class="keuze" onclick="window.nocturoCookiesOpnieuw&&nocturoCookiesOpnieuw()">'+t.k+'</button>';
+  h+='<p style="margin-top:28px"><a href="/">'+t.b+'</a></p>';
+  document.getElementById('inhoud').innerHTML=h;
+  document.querySelectorAll('#talen button').forEach(b=>b.classList.toggle('aan',b.dataset.l===l));
+  try{localStorage.setItem('vbm_taal',l);}catch(e){}
+}
+V.forEach(l=>{const b=document.createElement('button');b.textContent=l.toUpperCase();b.dataset.l=l;b.onclick=()=>zet(l);document.getElementById('talen').appendChild(b);});
+let s='';try{s=localStorage.getItem('vbm_taal')||'';}catch(e){}
+if(!T[s]){const n=(navigator.language||'en').slice(0,2).toLowerCase();s=T[n]?n:'en';}
+zet(s);
+</script>
+<script src="/cookie.js" defer></script>
+</body>
+</html>
