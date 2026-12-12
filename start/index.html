@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcel Zweers · Sales Coach</title>
+<meta name="description" content="Marcel Zweers, 50 jaar verkoopervaring. Leer zelf beter verkopen met gratis les 0, of laat zijn kantoor het voor je doen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F2EA;color:#1E2A24;font:18px/1.55 'Source Sans 3',system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:20px 20px 40px}
+.top{display:flex;justify-content:flex-end;gap:6px}
+.top a{font-size:13px;font-weight:700;text-decoration:none;color:#1E3B2F;padding:3px 7px;border-radius:6px}
+.top a.aan{background:#1E3B2F;color:#F6F2EA}
+.wie{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:14px}
+.wie img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 20px rgba(30,59,47,.18)}
+.naam{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:22px;color:#1E3B2F}
+h1{margin:4px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:28px;line-height:1.2;color:#1E3B2F}
+.vraag{margin:28px 0 12px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#8A3B0B}
+.deur{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #E4DCCD;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 4px 14px rgba(60,45,20,.06)}
+.deur h2{margin:0 0 4px;font-family:'Fraunces',Georgia,serif;font-size:22px;color:#1E3B2F}
+.deur p{margin:0 0 14px;color:#3B4842;font-size:17px}
+.knop{display:inline-block;font-weight:700;font-size:17px;padding:12px 20px;border-radius:10px;min-height:44px}
+.k1{background:#B4501A;color:#fff}
+.k2{background:#1E3B2F;color:#fff}
+footer{margin-top:26px;text-align:center;font-size:13px;color:#4A5650}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top" id="talen"></div>
+  <div class="wie">
+    <img src="/marcel.jpg" alt="Marcel Zweers" width="112" height="112">
+    <div class="naam">Marcel Zweers · Sales Coach</div>
+    <h1 data-t="h1"></h1>
+  </div>
+  <p class="vraag" data-t="q"></p>
+  <a class="deur" href="/" data-ga="deur_cursus">
+    <h2 data-t="d1t"></h2>
+    <p data-t="d1p"></p>
+    <span class="knop k1" data-t="d1k"></span>
+  </a>
+  <a class="deur" href="https://nocturoapps.com" data-ga="deur_kantoor">
+    <h2 data-t="d2t"></h2>
+    <p data-t="d2p"></p>
+    <span class="knop k2" data-t="d2k"></span>
+  </a>
+  <footer>Instagram &amp; TikTok: @verkopenblijftmensenwerk · <a href="/privacy.html" data-t="priv"></a></footer>
+</div>
+<script>
+(function(){
+  var L=["nl","en","de","fr","es"];
+  var T={
+    h1:["50 jaar verkoopervaring. Ik help je meer te verkopen.","50 years of sales experience. I help you sell more.","50 Jahre Verkaufserfahrung. Ich helfe Ihnen, mehr zu verkaufen.","50 ans d'expérience dans la vente. Je vous aide à vendre plus.","50 años de experiencia en ventas. Te ayudo a vender más."],
+    q:["Wat wil jij?","What do you want?","Was möchten Sie?","Que voulez-vous ?","¿Qué quieres?"],
+    d1t:["Zelf beter leren verkopen","Learn to sell better yourself","Selbst besser verkaufen lernen","Apprendre à mieux vendre vous-même","Aprender a vender mejor tú mismo"],
+    d1p:["Begin met les 0 van mijn cursus Verkopen blijft mensenwerk. Gratis.","Start with lesson 0 of my course Verkopen blijft mensenwerk. Free.","Beginnen Sie mit Lektion 0 meines Kurses Verkopen blijft mensenwerk. Kostenlos.","Commencez par la leçon 0 de mon cours Verkopen blijft mensenwerk. Gratuit.","Empieza con la lección 0 de mi curso Verkopen blijft mensenwerk. Gratis."],
+    d1k:["Gratis les 0 →","Free lesson 0 →","Kostenlose Lektion 0 →","Leçon 0 gratuite →","Lección 0 gratis →"],
+    d2t:["Laat mijn kantoor het voor je doen","Let my office do it for you","Lassen Sie mein Büro das erledigen","Laissez mon bureau le faire pour vous","Deja que mi oficina lo haga por ti"],
+    d2p:["Het zoekt nieuwe klanten, schrijft ze aan en maakt reclamefilmpjes voor je. 7 dagen gratis, geen creditcard nodig.","It finds new customers, writes to them and makes promo videos for you. Free for 7 days, no credit card needed.","Es findet neue Kunden, schreibt sie an und macht Werbevideos für Sie. 7 Tage kostenlos, keine Kreditkarte nötig.","Il trouve de nouveaux clients, leur écrit et réalise vos vidéos promotionnelles. 7 jours gratuits, sans carte bancaire.","Busca nuevos clientes, les escribe y hace tus vídeos promocionales. 7 días gratis, sin tarjeta de crédito."],
+    d2k:["Bekijk het kantoor →","See the office →","Zum Büro →","Voir le bureau →","Ver la oficina →"],
+    priv:["Privacy","Privacy","Datenschutz","Confidentialité","Privacidad"]
+  };
+  function kies(){try{var b=localStorage.getItem("vbm_taal");if(L.indexOf(b)>=0)return b;}catch(e){}
+    var n=(navigator.language||"nl").slice(0,2).toLowerCase();return L.indexOf(n)>=0?n:"nl";}
+  var box=document.getElementById("talen");
+  L.forEach(function(l){var a=document.createElement("a");a.href="#";a.textContent=l.toUpperCase();a.dataset.lang=l;
+    a.addEventListener("click",function(e){e.preventDefault();zet(l);});box.appendChild(a);});
+  function zet(l){var i=L.indexOf(l);document.documentElement.lang=l;
+    document.querySelectorAll("[data-t]").forEach(function(e){var v=T[e.dataset.t];if(v)e.textContent=v[i];});
+    box.querySelectorAll("a").forEach(function(a){a.classList.toggle("aan",a.dataset.lang===l);});
+    try{localStorage.setItem("vbm_taal",l);}catch(e){}}
+  zet(kies());
+})();
+</script>
+<script src="/cookie.js" defer></script>
+</body>
+</html>

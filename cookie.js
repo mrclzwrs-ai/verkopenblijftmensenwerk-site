@@ -38,6 +38,8 @@
     if (!geladen || !window.gtag) return;
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
+    var ga = a.getAttribute('data-ga');
+    if (ga) { gtag('event', ga); return; }
     var h = a.getAttribute('href') || '';
     var plek = (a.closest('section,header,footer,.held') || {}).id || '';
     if (h.indexOf('/aanmelden') > -1) gtag('event', 'klik_aanmelden', { plek: plek || 'pagina' });
