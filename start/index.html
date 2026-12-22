@@ -38,7 +38,7 @@ footer a{color:inherit}
     <h1 data-t="h1"></h1>
   </div>
   <p class="vraag" data-t="q"></p>
-  <a class="deur" href="/" data-ga="deur_cursus">
+  <a class="deur" id="deur1" href="/" data-ga="deur_cursus">
     <h2 data-t="d1t"></h2>
     <p data-t="d1p"></p>
     <span class="knop k1" data-t="d1k"></span>
@@ -57,7 +57,7 @@ footer a{color:inherit}
     h1:["50 jaar verkoopervaring. Ik help je meer te verkopen.","50 years of sales experience. I help you sell more.","50 Jahre Verkaufserfahrung. Ich helfe Ihnen, mehr zu verkaufen.","50 ans d'expérience dans la vente. Je vous aide à vendre plus.","50 años de experiencia en ventas. Te ayudo a vender más."],
     q:["Wat wil jij?","What do you want?","Was möchten Sie?","Que voulez-vous ?","¿Qué quieres?"],
     d1t:["Zelf beter leren verkopen","Learn to sell better yourself","Selbst besser verkaufen lernen","Apprendre à mieux vendre vous-même","Aprender a vender mejor tú mismo"],
-    d1p:["Begin met les 0 van mijn cursus Verkopen blijft mensenwerk. Gratis.","Start with lesson 0 of my course Sell Like a Human. Free. Lessons are in Dutch for now, English is coming.","Beginnen Sie mit Lektion 0 meines Kurses Verkopen blijft mensenwerk. Kostenlos.","Commencez par la leçon 0 de mon cours Verkopen blijft mensenwerk. Gratuit.","Empieza con la lección 0 de mi curso Verkopen blijft mensenwerk. Gratis."],
+    d1p:["Begin met les 0 van mijn cursus Verkopen blijft mensenwerk. Gratis.","Start with lesson 0 of my course Sell Like a Human: three short videos and a worksheet. Free.","Beginnen Sie mit Lektion 0 meines Kurses Verkopen blijft mensenwerk. Kostenlos.","Commencez par la leçon 0 de mon cours Verkopen blijft mensenwerk. Gratuit.","Empieza con la lección 0 de mi curso Verkopen blijft mensenwerk. Gratis."],
     d1k:["Gratis les 0 →","Free lesson 0 →","Kostenlose Lektion 0 →","Leçon 0 gratuite →","Lección 0 gratis →"],
     d2t:["Laat mijn kantoor het voor je doen","Let my office do it for you","Lassen Sie mein Büro das erledigen","Laissez mon bureau le faire pour vous","Deja que mi oficina lo haga por ti"],
     d2p:["Het zoekt nieuwe klanten, schrijft ze aan en maakt reclamefilmpjes voor je. 7 dagen gratis, geen creditcard nodig.","It finds new customers, writes to them and makes promo videos for you. Free for 7 days, no credit card needed.","Es findet neue Kunden, schreibt sie an und macht Werbevideos für Sie. 7 Tage kostenlos, keine Kreditkarte nötig.","Il trouve de nouveaux clients, leur écrit et réalise vos vidéos promotionnelles. 7 jours gratuits, sans carte bancaire.","Busca nuevos clientes, les escribe y hace tus vídeos promocionales. 7 días gratis, sin tarjeta de crédito."],
@@ -70,7 +70,7 @@ footer a{color:inherit}
   var box=document.getElementById("talen");
   L.forEach(function(l){var a=document.createElement("a");a.href="#";a.textContent=l.toUpperCase();a.dataset.lang=l;
     a.addEventListener("click",function(e){e.preventDefault();zet(l);});box.appendChild(a);});
-  function zet(l){var i=L.indexOf(l);document.documentElement.lang=l;
+  function zet(l){var i=L.indexOf(l);document.documentElement.lang=l;document.getElementById("deur1").href=(l==="en")?"/lesson-0/":"/";
     document.querySelectorAll("[data-t]").forEach(function(e){var v=T[e.dataset.t];if(v)e.textContent=v[i];});
     box.querySelectorAll("a").forEach(function(a){a.classList.toggle("aan",a.dataset.lang===l);});
     try{localStorage.setItem("vbm_taal",l);}catch(e){}}
