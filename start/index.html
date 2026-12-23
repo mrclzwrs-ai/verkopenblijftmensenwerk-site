@@ -28,6 +28,7 @@ h1{margin:4px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size
 footer{margin-top:26px;text-align:center;font-size:13px;color:#4A5650}
 footer a{color:inherit}
 </style>
+<link rel="canonical" href="https://verkopenblijftmensenwerk.nl/start/">
 </head>
 <body>
 <div class="wrap">
@@ -35,20 +36,20 @@ footer a{color:inherit}
   <div class="wie">
     <img src="/marcel.jpg" alt="Marcel Zweers" width="112" height="112">
     <div class="naam">Marcel Zweers · Sales Coach</div>
-    <h1 data-t="h1"></h1>
+    <h1 data-t="h1">50 jaar verkoopervaring. Ik help je meer te verkopen.</h1>
   </div>
-  <p class="vraag" data-t="q"></p>
+  <p class="vraag" data-t="q">Wat wil jij?</p>
   <a class="deur" id="deur1" href="/" data-ga="deur_cursus">
-    <h2 data-t="d1t"></h2>
-    <p data-t="d1p"></p>
-    <span class="knop k1" data-t="d1k"></span>
+    <h2 data-t="d1t">Zelf beter leren verkopen</h2>
+    <p data-t="d1p">Begin met les 0 van mijn cursus Verkopen blijft mensenwerk. Gratis.</p>
+    <span class="knop k1" data-t="d1k">Gratis les 0 →</span>
   </a>
   <a class="deur" href="https://nocturoapps.com" data-ga="deur_kantoor">
-    <h2 data-t="d2t"></h2>
-    <p data-t="d2p"></p>
-    <span class="knop k2" data-t="d2k"></span>
+    <h2 data-t="d2t">Laat mijn kantoor het voor je doen</h2>
+    <p data-t="d2p">Het zoekt nieuwe klanten, schrijft ze aan en maakt reclamefilmpjes voor je. 7 dagen gratis, geen creditcard nodig.</p>
+    <span class="knop k2" data-t="d2k">Bekijk het kantoor →</span>
   </a>
-  <footer><span data-t="soc"></span> · <a href="/privacy.html" data-t="priv"></a></footer>
+  <footer><span data-t="soc">Instagram & TikTok: @verkopenblijftmensenwerk</span> · <a href="/privacy.html" data-t="priv">Privacy</a></footer>
 </div>
 <script>
 (function(){
@@ -70,7 +71,7 @@ footer a{color:inherit}
   var box=document.getElementById("talen");
   L.forEach(function(l){var a=document.createElement("a");a.href="#";a.textContent=l.toUpperCase();a.dataset.lang=l;
     a.addEventListener("click",function(e){e.preventDefault();zet(l);});box.appendChild(a);});
-  function zet(l){var i=L.indexOf(l);document.documentElement.lang=l;document.getElementById("deur1").href=(l==="en")?"/lesson-0/":"/";
+  function zet(l){var i=L.indexOf(l);document.documentElement.lang=l;document.getElementById("deur1").href=(l==="en")?"/lesson-0/":"/"+l+"/";
     document.querySelectorAll("[data-t]").forEach(function(e){var v=T[e.dataset.t];if(v)e.textContent=v[i];});
     box.querySelectorAll("a").forEach(function(a){a.classList.toggle("aan",a.dataset.lang===l);});
     try{localStorage.setItem("vbm_taal",l);}catch(e){}}
